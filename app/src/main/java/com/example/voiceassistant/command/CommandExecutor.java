@@ -1,6 +1,9 @@
 package com.example.voiceassistant.command;
 
 import android.content.Context;
+import android.hardware.camera2.CameraAccessException;
+import android.hardware.camera2.CameraCharacteristics;
+import android.hardware.camera2.CameraManager;
 import android.os.BatteryManager;
 
 import com.example.voiceassistant.R;
@@ -36,6 +39,10 @@ public final class CommandExecutor {
                         DateFormat.getDateInstance(DateFormat.FULL, locale()).format(new Date()));
             case BATTERY:
                 return battery();
+            case FLASHLIGHT_ON:
+                return setFlashlight(true);
+            case FLASHLIGHT_OFF:
+                return setFlashlight(false);
             case HELP:
                 return context.getString(R.string.reply_help);
             case UNKNOWN:
@@ -54,5 +61,33 @@ public final class CommandExecutor {
         int level = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
         log.debug("Battery level: {}", level);
         return context.getString(R.string.reply_battery, level);
+    }
+
+    private String setFlashlight(boolean on) {
+        CameraManager cm = (CameraManager) context.getSystemService(Context.CAMERA_SERVICE);
+        try {
+            String cameraId = findFlashCamera(cm);
+            if (cameraId == null) {
+                log.warn("Device has no flashlight");
+                return context.getString(R.string.reply_flash_unavailable);
+            }
+            cm.setTorchMode(cameraId, on);
+            log.info("Torch switched {}", on ? "on" : "off");
+            return context.getString(on ? R.string.reply_flash_on : R.string.reply_flash_off);
+        } catch (CameraAccessException | IllegalArgumentException e) {
+            log.error("Cannot switch the torch", e);
+            return context.getString(R.string.reply_flash_error);
+        }
+    }
+
+    private String findFlashCamera(CameraManager cm) throws CameraAccessException {
+        for (String id : cm.getCameraIdList()) {
+            Boolean hasFlash = cm.getCameraCharacteristics(id)
+                    .get(CameraCharacteristics.FLASH_INFO_AVAILABLE);
+            if (Boolean.TRUE.equals(hasFlash)) {
+                return id;
+            }
+        }
+        return null;
     }
 }
