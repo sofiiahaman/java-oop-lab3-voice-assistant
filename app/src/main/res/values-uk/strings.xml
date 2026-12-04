@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Штучний помічник</string>
+
+    <!-- UI -->
+    <string name="hint_command">Введіть команду…</string>
+    <string name="btn_send">Надіслати</string>
+    <string name="fab_desc">Говорити</string>
+    <string name="menu_language">Мова</string>
+    <string name="menu_help">Довідка</string>
+    <string name="dialog_language_title">Оберіть мову</string>
+    <string name="lang_system">Мова системи</string>
+    <string name="prompt_speak">Скажіть команду…</string>
+    <string name="err_no_recognizer">Розпізнавання мовлення недоступне на цьому пристрої. Введіть команду текстом.</string>
+
+    <!-- Chat -->
+    <string name="msg_user">Ви: %s</string>
+    <string name="msg_assistant">Помічник: %s</string>
+    <string name="welcome">Привіт! Я ваш штучний помічник. Натисніть мікрофон і скажіть команду або введіть її. Скажіть «допомога», щоб дізнатися, що я вмію.</string>
+
+    <!-- Replies -->
+    <string name="reply_unknown">Вибачте, я не зрозумів команду: %s</string>
+    <string name="reply_greeting">Привіт! Чим можу допомогти?</string>
+    <string name="reply_time">Зараз %s</string>
+    <string name="reply_date">Сьогодні %s</string>
+    <string name="reply_battery">Заряд батареї: %d%%</string>
+    <string name="reply_flash_on">Ліхтарик увімкнено</string>
+    <string name="reply_flash_off">Ліхтарик вимкнено</string>
+    <string name="reply_flash_unavailable">На цьому пристрої немає ліхтарика</string>
+    <string name="reply_flash_error">Не вдалося керувати ліхтариком</string>
+    <string name="reply_search">Шукаю: %s</string>
+    <string name="reply_search_empty">Що саме шукати?</string>
+    <string name="reply_dial">Набираю номер %s</string>
+    <string name="reply_dial_empty">Я не розчув номер</string>
+    <string name="reply_no_app">Немає застосунку для виконання цієї дії</string>
+    <string name="reply_help">Я вмію казати час і дату, перевіряти заряд батареї, вмикати та вимикати ліхтарик, шукати в інтернеті (скажіть «знайди …») і набирати номер (скажіть «набери …»).</string>
+</resources>
