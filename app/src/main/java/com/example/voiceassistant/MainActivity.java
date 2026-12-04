@@ -35,6 +35,7 @@ import java.util.Locale;
 public class MainActivity extends AppCompatActivity {
 
     private static final Logger log = LoggerFactory.getLogger(MainActivity.class);
+    private static final String STATE_MESSAGES = "messages";
     private static final String[] LANGUAGE_TAGS = {"", "en", "uk"};
 
     private final ArrayList<String> messages = new ArrayList<>();
@@ -65,7 +66,15 @@ public class MainActivity extends AppCompatActivity {
         executor = new CommandExecutor(this);
         speaker = new Speaker(this, currentLocale());
 
-        addMessage(getString(R.string.msg_assistant, getString(R.string.welcome)));
+        if (savedInstanceState != null) {
+            ArrayList<String> saved = savedInstanceState.getStringArrayList(STATE_MESSAGES);
+            if (saved != null) {
+                messages.addAll(saved);
+                adapter.notifyDataSetChanged();
+            }
+        } else {
+            addMessage(getString(R.string.msg_assistant, getString(R.string.welcome)));
+        }
 
         findViewById(R.id.fabMic).setOnClickListener(v -> startListening());
         findViewById(R.id.btnSend).setOnClickListener(v -> submitTyped());
@@ -180,6 +189,12 @@ public class MainActivity extends AppCompatActivity {
 
     private Locale currentLocale() {
         return getResources().getConfiguration().getLocales().get(0);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putStringArrayList(STATE_MESSAGES, messages);
     }
 
     @Override
