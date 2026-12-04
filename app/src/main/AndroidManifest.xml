@@ -5,6 +5,12 @@
             android:name="android.hardware.camera.flash"
             android:required="false" />
 
+    <queries>
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+    </queries>
+
     <application
             android:name=".AssistantApp"
             android:allowBackup="false"
