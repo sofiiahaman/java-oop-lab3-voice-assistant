@@ -49,6 +49,8 @@ public final class CommandExecutor {
                 return setFlashlight(false);
             case SEARCH:
                 return search(command.getArgument());
+            case DIAL:
+                return dial(command.getArgument());
             case HELP:
                 return context.getString(R.string.reply_help);
             case UNKNOWN:
@@ -117,5 +119,18 @@ public final class CommandExecutor {
             }
         }
         return context.getString(R.string.reply_search, query);
+    }
+
+    private String dial(String number) {
+        if (number.isEmpty()) {
+            return context.getString(R.string.reply_dial_empty);
+        }
+        try {
+            context.startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(number))));
+        } catch (ActivityNotFoundException e) {
+            log.error("No dialer app found", e);
+            return context.getString(R.string.reply_no_app);
+        }
+        return context.getString(R.string.reply_dial, number);
     }
 }
