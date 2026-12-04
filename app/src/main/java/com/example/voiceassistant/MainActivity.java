@@ -4,6 +4,8 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.inputmethod.EditorInfo;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
@@ -13,7 +15,10 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.os.LocaleListCompat;
 
 import com.example.voiceassistant.command.Command;
 import com.example.voiceassistant.command.CommandExecutor;
@@ -30,6 +35,7 @@ import java.util.Locale;
 public class MainActivity extends AppCompatActivity {
 
     private static final Logger log = LoggerFactory.getLogger(MainActivity.class);
+    private static final String[] LANGUAGE_TAGS = {"", "en", "uk"};
 
     private final ArrayList<String> messages = new ArrayList<>();
     private ArrayAdapter<String> adapter;
@@ -121,6 +127,55 @@ public class MainActivity extends AppCompatActivity {
     private void addMessage(String text) {
         adapter.add(text);
         listView.setSelection(adapter.getCount() - 1);
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.action_language) {
+            showLanguageDialog();
+            return true;
+        } else if (item.getItemId() == R.id.action_help) {
+            addMessage(getString(R.string.msg_assistant, getString(R.string.reply_help)));
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    private void showLanguageDialog() {
+        String[] names = {
+                getString(R.string.lang_system), getString(R.string.lang_en), getString(R.string.lang_uk)
+        };
+        int checked = 0;
+        LocaleListCompat current = AppCompatDelegate.getApplicationLocales();
+        if (!current.isEmpty() && current.get(0) != null) {
+            String language = current.get(0).getLanguage();
+            for (int i = 1; i < LANGUAGE_TAGS.length; i++) {
+                if (LANGUAGE_TAGS[i].equals(language)) {
+                    checked = i;
+                }
+            }
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.dialog_language_title)
+                .setSingleChoiceItems(names, checked, (dialog, which) -> {
+                    dialog.dismiss();
+                    applyLanguage(LANGUAGE_TAGS[which]);
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void applyLanguage(String tag) {
+        log.info("Application language changed to '{}'", tag.isEmpty() ? "system" : tag);
+        AppCompatDelegate.setApplicationLocales(tag.isEmpty()
+                ? LocaleListCompat.getEmptyLocaleList()
+                : LocaleListCompat.forLanguageTags(tag));
     }
 
     private Locale currentLocale() {
