@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="keywords_greeting">
+        <item>hello</item>
+        <item>hi</item>
+        <item>hey</item>
+        <item>good morning</item>
+    </string-array>
+    <string-array name="keywords_time">
+        <item>what time</item>
+        <item>current time</item>
+        <item>tell me the time</item>
+        <item>time is it</item>
+    </string-array>
+    <string-array name="keywords_date">
+        <item>what date</item>
+        <item>what day</item>
+        <item>what is the date</item>
+        <item>today s date</item>
+        <item>current date</item>
+    </string-array>
+    <string-array name="keywords_battery">
+        <item>battery</item>
+        <item>charge level</item>
+    </string-array>
+    <string-array name="keywords_flashlight_on">
+        <item>turn on flashlight</item>
+        <item>turn on the flashlight</item>
+        <item>flashlight on</item>
+        <item>torch on</item>
+    </string-array>
+    <string-array name="keywords_flashlight_off">
+        <item>turn off flashlight</item>
+        <item>turn off the flashlight</item>
+        <item>flashlight off</item>
+        <item>torch off</item>
+    </string-array>
+    <string-array name="keywords_help">
+        <item>help</item>
+        <item>what can you do</item>
+    </string-array>
+    <string-array name="keywords_search">
+        <item>search for</item>
+        <item>search</item>
+        <item>look up</item>
+        <item>google</item>
+        <item>find</item>
+    </string-array>
+    <string-array name="keywords_dial">
+        <item>call</item>
+        <item>dial</item>
+    </string-array>
+</resources>
