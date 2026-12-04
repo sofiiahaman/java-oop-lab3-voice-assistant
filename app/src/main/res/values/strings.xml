@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart Assistant</string>
+
+    <!-- UI -->
+    <string name="hint_command">Type a command…</string>
+    <string name="btn_send">Send</string>
+    <string name="fab_desc">Speak</string>
+    <string name="menu_language">Language</string>
+    <string name="menu_help">Help</string>
+    <string name="dialog_language_title">Choose language</string>
+    <string name="lang_system">System language</string>
+    <string name="lang_en" translatable="false">English</string>
+    <string name="lang_uk" translatable="false">Українська</string>
+    <string name="prompt_speak">Say a command…</string>
+    <string name="err_no_recognizer">Speech recognition is not available on this device. Please type your command.</string>
+
+    <!-- Chat -->
+    <string name="msg_user">You: %s</string>
+    <string name="msg_assistant">Assistant: %s</string>
+    <string name="welcome">Hello! I am your smart assistant. Tap the microphone and say a command, or type it. Say “help” to see what I can do.</string>
+
+    <!-- Replies -->
+    <string name="reply_unknown">Sorry, I didn’t understand: %s</string>
+    <string name="reply_greeting">Hello! How can I help you?</string>
+    <string name="reply_time">It is %s</string>
+    <string name="reply_date">Today is %s</string>
+    <string name="reply_battery">Battery level is %d%%</string>
+    <string name="reply_flash_on">Flashlight is on</string>
+    <string name="reply_flash_off">Flashlight is off</string>
+    <string name="reply_flash_unavailable">This device has no flashlight</string>
+    <string name="reply_flash_error">Could not control the flashlight</string>
+    <string name="reply_search">Searching for %s</string>
+    <string name="reply_search_empty">What should I search for?</string>
+    <string name="reply_dial">Dialing %s</string>
+    <string name="reply_dial_empty">I didn’t catch the number</string>
+    <string name="reply_no_app">No app is available to do that</string>
+    <string name="reply_help">I can tell the time and date, check the battery level, turn the flashlight on or off, search the web (say “search for …”) and dial a number (say “call …”).</string>
+</resources>
