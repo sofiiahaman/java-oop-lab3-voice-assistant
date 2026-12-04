@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <configuration debug="false">
 
+    <!-- Log files directory -->
+    <property name="LOG_DIR" value="${FILES_DIR}/logs" />
+
+    <!-- Logcat output -->
     <appender name="LOGCAT" class="ch.qos.logback.classic.android.LogcatAppender">
         <tagEncoder>
             <pattern>%logger{20}</pattern>
@@ -10,8 +14,24 @@
         </encoder>
     </appender>
 
+    <!-- Daily rotating file, retained for 7 days -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_DIR}/assistant.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_DIR}/assistant.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{30} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Log app code in detail; third-party libraries from INFO -->
+    <logger name="com.example.voiceassistant" level="DEBUG" />
+
     <root level="INFO">
         <appender-ref ref="LOGCAT" />
+        <appender-ref ref="FILE" />
     </root>
 
 </configuration>
