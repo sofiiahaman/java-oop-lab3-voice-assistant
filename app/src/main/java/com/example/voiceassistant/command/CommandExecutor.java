@@ -1,9 +1,13 @@
 package com.example.voiceassistant.command;
 
+import android.app.SearchManager;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
+import android.content.Intent;
 import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraManager;
+import android.net.Uri;
 import android.os.BatteryManager;
 
 import com.example.voiceassistant.R;
@@ -43,6 +47,8 @@ public final class CommandExecutor {
                 return setFlashlight(true);
             case FLASHLIGHT_OFF:
                 return setFlashlight(false);
+            case SEARCH:
+                return search(command.getArgument());
             case HELP:
                 return context.getString(R.string.reply_help);
             case UNKNOWN:
@@ -89,5 +95,27 @@ public final class CommandExecutor {
             }
         }
         return null;
+    }
+
+    private String search(String query) {
+        if (query.isEmpty()) {
+            return context.getString(R.string.reply_search_empty);
+        }
+        Intent webSearch = new Intent(Intent.ACTION_WEB_SEARCH);
+        webSearch.putExtra(SearchManager.QUERY, query);
+        try {
+            context.startActivity(webSearch);
+        } catch (ActivityNotFoundException e) {
+            log.warn("No ACTION_WEB_SEARCH handler, falling back to browser");
+            Intent view = new Intent(Intent.ACTION_VIEW,
+                    Uri.parse("https://www.google.com/search?q=" + Uri.encode(query)));
+            try {
+                context.startActivity(view);
+            } catch (ActivityNotFoundException e2) {
+                log.error("No app can open the web search", e2);
+                return context.getString(R.string.reply_no_app);
+            }
+        }
+        return context.getString(R.string.reply_search, query);
     }
 }
