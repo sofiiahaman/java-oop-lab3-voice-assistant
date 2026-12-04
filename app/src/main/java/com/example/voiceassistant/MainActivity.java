@@ -19,6 +19,7 @@ import com.example.voiceassistant.command.Command;
 import com.example.voiceassistant.command.CommandExecutor;
 import com.example.voiceassistant.command.CommandParser;
 import com.example.voiceassistant.command.KeywordLoader;
+import com.example.voiceassistant.voice.Speaker;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -37,6 +38,7 @@ public class MainActivity extends AppCompatActivity {
 
     private CommandParser parser;
     private CommandExecutor executor;
+    private Speaker speaker;
 
     private final ActivityResultLauncher<Intent> speechLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(), this::onSpeechResult);
@@ -55,6 +57,7 @@ public class MainActivity extends AppCompatActivity {
 
         parser = new CommandParser(KeywordLoader.load(getResources()));
         executor = new CommandExecutor(this);
+        speaker = new Speaker(this, currentLocale());
 
         addMessage(getString(R.string.msg_assistant, getString(R.string.welcome)));
 
@@ -112,6 +115,7 @@ public class MainActivity extends AppCompatActivity {
         Command command = parser.parse(text);
         String reply = executor.execute(command);
         addMessage(getString(R.string.msg_assistant, reply));
+        speaker.speak(reply);
     }
 
     private void addMessage(String text) {
@@ -121,5 +125,11 @@ public class MainActivity extends AppCompatActivity {
 
     private Locale currentLocale() {
         return getResources().getConfiguration().getLocales().get(0);
+    }
+
+    @Override
+    protected void onDestroy() {
+        speaker.shutdown();
+        super.onDestroy();
     }
 }
