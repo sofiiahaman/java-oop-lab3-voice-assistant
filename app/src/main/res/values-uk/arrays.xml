@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="keywords_greeting">
+        <item>привіт</item>
+        <item>вітаю</item>
+        <item>добрий день</item>
+        <item>доброго дня</item>
+        <item>доброго ранку</item>
+    </string-array>
+    <string-array name="keywords_time">
+        <item>котра година</item>
+        <item>котра зараз година</item>
+        <item>який час</item>
+        <item>який зараз час</item>
+        <item>скільки часу</item>
+        <item>скажи час</item>
+    </string-array>
+    <string-array name="keywords_date">
+        <item>яка дата</item>
+        <item>яка сьогодні дата</item>
+        <item>яке сьогодні число</item>
+        <item>яке число</item>
+        <item>який сьогодні день</item>
+    </string-array>
+    <string-array name="keywords_battery">
+        <item>заряд</item>
+        <item>батарея</item>
+        <item>батареї</item>
+        <item>батарею</item>
+    </string-array>
+    <string-array name="keywords_flashlight_on">
+        <item>увімкни ліхтарик</item>
+        <item>ввімкни ліхтарик</item>
+        <item>включи ліхтарик</item>
+        <item>запали ліхтарик</item>
+        <item>увімкни ліхтар</item>
+    </string-array>
+    <string-array name="keywords_flashlight_off">
+        <item>вимкни ліхтарик</item>
+        <item>виключи ліхтарик</item>
+        <item>погаси ліхтарик</item>
+        <item>вимкни ліхтар</item>
+    </string-array>
+    <string-array name="keywords_help">
+        <item>допомога</item>
+        <item>допоможи</item>
+        <item>що ти вмієш</item>
+        <item>що ти можеш</item>
+    </string-array>
+    <string-array name="keywords_search">
+        <item>знайди</item>
+        <item>пошукай</item>
+        <item>шукай</item>
+        <item>загугли</item>
+        <item>пошук</item>
+    </string-array>
+    <string-array name="keywords_dial">
+        <item>набери</item>
+        <item>подзвони</item>
+        <item>зателефонуй</item>
+        <item>дзвони</item>
+    </string-array>
+</resources>
