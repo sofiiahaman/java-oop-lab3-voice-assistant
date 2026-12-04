@@ -1,6 +1,7 @@
 package com.example.voiceassistant.command;
 
 import android.content.Context;
+import android.os.BatteryManager;
 
 import com.example.voiceassistant.R;
 
@@ -33,6 +34,8 @@ public final class CommandExecutor {
             case DATE:
                 return context.getString(R.string.reply_date,
                         DateFormat.getDateInstance(DateFormat.FULL, locale()).format(new Date()));
+            case BATTERY:
+                return battery();
             case HELP:
                 return context.getString(R.string.reply_help);
             case UNKNOWN:
@@ -44,5 +47,12 @@ public final class CommandExecutor {
 
     private Locale locale() {
         return context.getResources().getConfiguration().getLocales().get(0);
+    }
+
+    private String battery() {
+        BatteryManager bm = (BatteryManager) context.getSystemService(Context.BATTERY_SERVICE);
+        int level = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
+        log.debug("Battery level: {}", level);
+        return context.getString(R.string.reply_battery, level);
     }
 }
